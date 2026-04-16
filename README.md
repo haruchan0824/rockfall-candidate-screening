@@ -1,201 +1,139 @@
-# Rockfall Countermeasure Candidate Screening in Oita and Usuki
+# Rockfall Countermeasure Candidate Screening (Oita City & Usuki City, Japan)
 
-## 1. Overview
+## Project Summary
+This portfolio project demonstrates a practical, reproducible desk-based workflow to screen candidate locations for rockfall countermeasures in Oita City and Usuki City, Japan.
 
-This project aims to identify candidate locations for rockfall countermeasures in Oita City and Usuki City, Japan.
+The workflow combines:
+- Existing sediment disaster warning areas for **steep slope failure**
+- Road proximity screening in GIS
+- Manual secondary screening using aerial imagery and Street View
 
-By combining existing sediment disaster warning area data with road proximity and visual inspection (aerial imagery and Street View), a practical and reproducible screening workflow was developed.
-
-As a result, three candidate sites were identified, along with one representative rejected example to illustrate the limitations of GIS-based screening.
-
----
-
-## 2. Background
-
-Rockfall hazards pose significant risks to human safety, infrastructure, and evacuation routes.
-
-In practice, identifying candidate locations often relies on manual inspection and experience, which can be time-consuming and subjective.
-
-This project is motivated by real-world challenges in slope protection and infrastructure maintenance, and aims to establish a data-assisted and reproducible screening process that supports decision-making.
+This process identified three candidate sites and one rejected example, showing both the value and the limits of GIS-first screening.
 
 ---
 
-## 3. Objective
-
-- Develop a practical screening workflow for rockfall-prone areas  
-- Prioritize locations where failure would impact people or infrastructure  
-- Demonstrate how GIS and visual inspection can be combined effectively  
+## Why This Project Matters
+Rockfall risk screening is often done manually and can become inconsistent when priorities are not clearly documented. This project focuses on creating a transparent decision process that can be reviewed, explained, and repeated.
 
 ---
 
-## 4. Workflow
-
-1. Define target areas (Oita City and Usuki City)  
-2. Primary screening using sediment disaster warning areas and road proximity  
-3. Extract high-priority areas  
-4. Secondary screening using aerial imagery and Street View  
-5. Final selection of candidate sites  
+## Scope and Objective
+- **Target area:** Oita City and Usuki City, Japan
+- **Objective:** Identify and prioritize candidate locations for potential rockfall countermeasures
+- **Positioning:** Preliminary screening support for decision-making (not final design or construction planning)
 
 ---
 
-## 5. Data
+## Data and Tools
+### Data
+- Sediment disaster warning area data (steep slope failure)
+- Road network data
+- Aerial imagery (via QGIS base maps)
+- Google Street View imagery
 
-- Sediment disaster warning areas (steep slope failure)  
-- Road network data  
-- Aerial imagery (QGIS XYZ tiles)  
-- Street View imagery  
+### Tools
+- QGIS (spatial screening and map review)
+- Python (table/output organization)
 
 ---
 
-## 6. Primary Screening
-
-Primary screening was conducted using existing hazard zone data instead of DEM-derived slope analysis.
-
-This reflects practical workflows where pre-assessed hazard information is available.
+## Screening Workflow
+### 1) Primary screening (GIS)
+Primary screening used **existing sediment disaster warning areas for steep slope failure** (not DEM-derived slope polygons).
 
 Steps:
-- Extract steep slope hazard zones  
-- Identify areas near roads  
-- Select overlapping areas as initial candidates  
+1. Extract warning areas relevant to steep slope failure
+2. Screen for proximity to roads and surrounding exposed assets
+3. Flag overlapping/high-impact areas as initial candidates
+
+### 2) Secondary screening (visual)
+Secondary screening was conducted manually using aerial imagery and Street View.
+
+Visual checks focused on:
+- Visible instability indicators (cracks, detachment, exposed rock, deterioration)
+- Proximity to houses, roads, and evacuation-related routes
+- Condition of existing protective structures
+- Likely consequence if slope/rockfall failure occurs
 
 ---
 
-## 7. Secondary Screening
+## Results at a Glance
+### Final selected candidates
+| ID | City | Selection rationale (summary) |
+|---|---|---|
+| OITA-01 | Oita | Steep slope near houses; deteriorated stone guard; mesh detached from supports |
+| USUKI-01 | Usuki | Stone wall near evacuation route in a designated evacuation area; collapse could obstruct evacuation |
+| USUKI-02 | Usuki | Deteriorated mortar slope (cracks + vegetation growth) facing high-traffic Route 21 |
 
-Secondary screening was performed through visual inspection.
-
-Evaluation criteria:
-
-- Slope condition and potential instability  
-- Proximity to residential areas or roads  
-- Impact on evacuation routes or infrastructure  
-- Condition of existing countermeasures  
-- Presence of visible hazards (rock exposure, cracks, debris)  
-
----
-
-## 8. Final Candidate Sites
-
-### Summary
-
-| ID        | City   | Key Risk |
-|----------|--------|----------|
-| OITA-01  | Oita   | Deteriorated protection near residential area |
-| USUKI-01 | Usuki  | Collapse risk affecting evacuation route |
-| USUKI-02 | Usuki  | Deteriorated slope facing high-traffic road |
+### Rejected example
+| ID | Decision | Rejection rationale (summary) |
+|---|---|---|
+| REJECTED-01 | Rejected after secondary screening | Vegetation-covered slope with no visible rockfall source, unstable rock exposure, or detachment surface |
 
 ---
 
-## 8.1 Candidate Site: OITA-01
+## Site Evidence
+Each site includes four views: **Map / Aerial / QGIS evidence / Street View**.
 
-![Map](images/oita_01_map.png)  
-![Aerial](images/oita_01_aerial.png)  
-![Street View](images/oita_01_streetview.png)
+### OITA-01 (Selected)
+![OITA-01 Map](images/oita_01_map.png)
+![OITA-01 Aerial](images/oita_001_aerial.png)
+![OITA-01 QGIS Evidence](images/oita_001_steep.png)
+![OITA-01 Street View](images/oita_01_streetview.png)
 
-### Key Observations
+**Why selected:**
+- Steep slope close to residential houses
+- Existing stone guard appears deteriorated
+- Protective mesh appears detached from supports
 
-- Steep slope located close to residential houses  
-- Existing stone guard is severely deteriorated  
-- Wire mesh has partially detached from support structures  
+### USUKI-01 (Selected)
+![USUKI-01 Map](images/usuki_01_map.png)
+![USUKI-01 Aerial](images/usuki_001_aerial.png)
+![USUKI-01 QGIS Evidence](images/usuki_001_steep.png)
+![USUKI-01 Street View](images/usuki_01_streetview.png)
 
-### Assessment
+**Why selected:**
+- Stone wall located near an evacuation route
+- Area is designated for evacuation use
+- Wall collapse could obstruct evacuation movement
 
-This site presents a high risk due to the combination of slope proximity and failure of existing countermeasures.  
-Immediate inspection and potential reinforcement are recommended.
+### USUKI-02 (Selected)
+![USUKI-02 Map](images/usuki_02_map.png)
+![USUKI-02 Aerial](images/usuki_002_aerial.png)
+![USUKI-02 QGIS Evidence](images/usuki_002_steep.png)
+![USUKI-02 Street View](images/usuki_02_streetview.png)
 
----
+**Why selected:**
+- Mortar slope shows deterioration
+- Cracks and vegetation growth are visible
+- Slope faces Route 21, where traffic exposure is high
 
-## 8.2 Candidate Site: USUKI-01
+### REJECTED-01 (Rejected)
+![REJECTED-01 Map](images/rejected_01_map.png)
+![REJECTED-01 Aerial](images/rejected_001_aerial.png)
+![REJECTED-01 QGIS Evidence](images/rejected_001_steep.png)
+![REJECTED-01 Street View](images/rejected_01_streetview.png)
 
-![Map](images/usuki_01_map.png)  
-![Aerial](images/usuki_01_aerial.png)  
-![Street View](images/usuki_01_streetview.png)
-
-### Key Observations
-
-- Located near Usuki Castle ruins within a designated evacuation area  
-- Stone wall directly adjacent to evacuation route  
-- Collapse could block evacuation path  
-
-### Assessment
-
-This site is critical due to its impact on evacuation safety.  
-Protective measures such as resin-based rockfall nets, which have been widely adopted in historical sites like Kumamoto Castle and Kanazawa Castle, may be effective.
-
----
-
-## 8.3 Candidate Site: USUKI-02
-
-![Map](images/usuki_02_map.png)  
-![Aerial](images/usuki_02_aerial.png)  
-![Street View](images/usuki_02_streetview.png)
-
-### Key Observations
-
-- Existing mortar coating is deteriorated with visible cracks  
-- Vegetation growth indicates potential detachment  
-- Located along Route 21, a high-traffic road  
-
-### Assessment
-
-Due to high traffic volume and visible structural deterioration, this site is considered high priority for countermeasure implementation.
+**Why rejected after visual screening:**
+- Slope is largely vegetation-covered
+- No clear rockfall source is visible
+- No unstable rock exposure or detachment surface is identifiable
 
 ---
 
-## 9. Example of Rejected Candidate
-
-![Map](images/rejected_01_map.png)  
-![Aerial](images/rejected_01_aerial.png)  
-![Street View](images/rejected_01_streetview.png)
-
-### Reason for Initial Selection
-
-- Located within hazard zone  
-- Close to road  
-
-### Reason for Rejection
-
-- Slope is fully covered by vegetation  
-- No visible rock exposure or unstable features  
-- No signs of potential rockfall in Street View  
-
-### Conclusion
-
-Although selected in primary screening, this location was excluded due to lack of observable risk.
-
-This example demonstrates that GIS-based screening alone is insufficient and must be complemented by visual inspection.
+## Practical Takeaways
+- Existing warning area data is useful for rapid first-pass screening
+- Visual secondary review is essential before prioritizing interventions
+- A documented two-stage workflow improves reproducibility and decision transparency
 
 ---
 
-## 10. Discussion
+## Limitations and Next Steps
+This is a **desk-based screening project**.
 
-The results highlight that:
+Field investigation is required before any final decision on countermeasure implementation, design, or budgeting.
 
-- Hazard zone data is effective for initial screening  
-- However, visual inspection is essential for final decision-making  
-- Many important factors (e.g., rock exposure, deterioration) cannot be captured in GIS data  
-
----
-
-## 11. Limitations
-
-This project is based on desk-based analysis.
-
-Field investigation is required before making any final decision regarding countermeasure implementation.
-
-The results should therefore be interpreted as preliminary candidate locations.
-
----
-
-## 12. Future Work
-
-- Integration with DEM-based analysis  
-- Automation of screening workflow using Python  
-- Expansion to other regions  
-
----
-
-## 13. Tools
-
-- QGIS (main analysis)  
-- Python (data organization and summary)  
+Potential next steps:
+- Field validation of selected sites
+- Standardized scoring rubric for secondary visual review
+- Semi-automation of repeatable GIS steps
