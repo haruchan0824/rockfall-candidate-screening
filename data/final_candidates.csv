@@ -1,0 +1,4 @@
+﻿candidate_id,city,location_name,protected_target,key_risk,reason_summary,overall_rank,image_map,image_aerial,image_streetview
+OITA-01,Oita,Site A,Residential area,Deteriorated stone guard near houses,Existing stone guard is severely deteriorated and mesh has detached from supports.,A,images/oita_01_map.png,images/oita_01_aerial.png,images/oita_01_streetview.png
+USUKI-01,Usuki,Site B,Evacuation route,Possible blockage of evacuation route by stone wall collapse,Stone wall near evacuation route in a designated evacuation area.,A,images/usuki_01_map.png,images/usuki_01_aerial.png,images/usuki_01_streetview.png
+USUKI-02,Usuki,Site C,High-traffic road,Cracked mortar slope facing Route 21,Deteriorated mortar with cracks and vegetation growth suggests detachment risk.,A,images/usuki_02_map.png,images/usuki_02_aerial.png,images/usuki_02_streetview.png
